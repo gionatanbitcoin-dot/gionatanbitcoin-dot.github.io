@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amore, gelataria artesanal em Odivelas</title>
+<meta name="description" content="Gelado artesanal feito na loja, waffles, crepes e milkshakes na Rua Pulido Valente 20, Colinas do Cruzeiro, Odivelas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2398A686' fill-rule='evenodd' d='M50 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100ZM50 77C19 56 22 32 37 32C44 32 48 36 50 42C52 36 56 32 63 32C78 32 81 56 50 77Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"IceCreamShop","name":"Amore","telephone":"+351210145875","address":{"@type":"PostalAddress","streetAddress":"Rua Pulido Valente 20","postalCode":"2675-688","addressLocality":"Odivelas","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Sunday"],"opens":"13:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"13:00","closes":"21:00"}]}</script>
+<style>
+/* Verde-sálvia do logótipo e branco da loja fazem a página; o coração recortado no "o" é a marca que se repete. */
+:root{
+  --ink:#26302A; --deep:#2C372F; --paper:#FFFFFF; --mist:#EBEFE5; --soft:#5D685F; --line:rgba(38,48,42,.16);
+  --sage:#98A686; --leaf:#47553F; --pale:#DCE5CF; --cream:#F3F6EF; --dim:#B4C0B0; --dline:rgba(243,246,239,.24);
+  --display:'Fredoka','Trebuchet MS',sans-serif; --logo:var(--display); --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --g:clamp(20px,5.4vw,88px); --ease:cubic-bezier(.23,1,.32,1);
+}
+.oh{display:inline-block;width:.56em;height:.56em;margin:0 .035em;vertical-align:-.012em}
+.hm{display:inline-block;width:15px;height:15px;vertical-align:-2px}.hm path{fill:var(--sage)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(38px,4.6vw,70px);letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid currentColor;background:transparent;color:inherit;transition:background .25s,color .25s,border-color .25s}
+.btn{border-radius:999px}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.full{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+.btn.full:hover{background:var(--ink);border-color:var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:var(--ink);padding:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+header{position:sticky;top:0;z-index:20;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:36px;height:72px;padding:0 var(--g)}
+.logo{font-family:var(--logo);font-weight:700;font-size:34px;letter-spacing:-.01em;line-height:1;color:var(--sage);text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:32px}
+header nav a{text-decoration:none;font-size:15.5px;padding:10px 0;color:inherit;transition:color .2s}
+header nav a:hover{color:var(--leaf);text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:2px;text-underline-offset:8px}
+header .btn{min-height:42px;padding:0 20px;font-size:15px}
+header .btn.full{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+header .btn.full:hover{background:var(--ink);color:#fff}
+
+/* abertura: metade texto, metade imagem até à margem */
+.hero{background:var(--mist);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);min-height:min(860px,calc(100svh - 72px))}
+.hero .txt{align-self:center;padding:56px clamp(24px,4vw,64px) 56px var(--g)}
+.hero h1{font-weight:500;font-size:clamp(58px,8vw,132px);line-height:.94;letter-spacing:-.025em}
+.hero .lede{margin-top:30px;font-size:clamp(17px,1.35vw,20px);max-width:36ch;color:#465148;text-wrap:pretty}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .cta .btn:not(.full){border-color:rgba(38,48,42,.35)}
+.hero .hoje{margin-top:30px;font-size:15px;color:var(--soft)}
+.stand{position:relative}
+.reel{position:absolute;inset:0;display:block;background:var(--ink);color:#fff;text-decoration:none;overflow:hidden}
+.reel .fr{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .6s}
+.reel .fr.on{opacity:1}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.reel video.ready{opacity:1}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,41,35,.12) 55%,rgba(31,41,35,.82))}
+.reel .segs{position:absolute;z-index:2;bottom:28px;left:36px;right:36px;display:flex;gap:6px}
+.reel .segs i{flex:1;height:1px;background:rgba(255,255,255,.35)}
+.reel .segs i.on{background:#fff}
+.reel .lab{position:absolute;z-index:2;left:36px;right:36px;bottom:50px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.reel .lab b{font:500 clamp(26px,2.3vw,36px)/1 var(--display)}
+.reel .lab span{display:flex;font-size:16px}
+
+section{padding:clamp(76px,10vw,160px) var(--g)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 72px;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.top p{max-width:46ch;color:var(--soft);font-size:17px;text-wrap:pretty}
+
+/* rodízios */
+.rod table{width:100%;border-collapse:collapse}
+.rod th,.rod td{text-align:center;padding:13px 10px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.rod th:first-child,.rod td:first-child{text-align:left;padding-left:0;font-weight:400}
+.rod tbody th{font:500 clamp(20px,2vw,28px)/1.2 var(--display)}
+.rod tbody th small{font:400 15px var(--body);color:var(--soft);margin-left:8px}
+.rod thead th{padding:0 10px 26px;border-bottom:1px solid var(--ink)}
+.rod thead th:first-child{color:var(--soft);font-size:15px;vertical-align:bottom}
+.rod thead b{display:block;font-weight:500;font-size:16px;color:var(--soft)}
+.rod thead strong{display:block;font:500 clamp(18px,1.9vw,28px)/1.15 var(--display)}
+.rod .n{color:#B9AFA6}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:52px}
+.rules li{font-size:15px;color:var(--soft)}
+.rules b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
+
+/* vídeos */
+.vid{background:var(--deep);color:var(--cream);padding-right:0;padding-left:0}
+.vid .top{padding:0 var(--g)}
+.vid .top p{color:#CBD4C7}
+.vid .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.vid .btn{border-color:var(--dline);margin-top:24px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px var(--g) 22px;scroll-padding-left:var(--g);scrollbar-width:thin;scrollbar-color:rgba(243,246,239,.35) transparent}
+.tile{flex:none;width:clamp(220px,22vw,320px);scroll-snap-align:start;text-decoration:none;color:var(--cream)}
+.tile .ph{border-radius:18px;display:block;position:relative;aspect-ratio:3/4.4;overflow:hidden;background:var(--ink) center/cover}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.tile video.ready{opacity:1}
+.tile .cp{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:16px}
+.tile b{font:500 22px/1.15 var(--display)}
+.tile em{font-style:normal;font-size:15px;color:var(--dim)}
+
+/* ementa */
+.jump{display:flex;flex-wrap:wrap;gap:4px 26px;padding-bottom:22px;margin-bottom:46px;border-bottom:1px solid var(--line)}
+.jump a{color:var(--soft);text-decoration:none;padding:8px 0;transition:color .2s}
+.jump a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:7px}
+.panels{columns:3;column-gap:clamp(40px,5.4vw,88px)}
+.panel{break-inside:avoid;padding-bottom:58px;scroll-margin-top:96px}
+.panel h3{font-weight:500;font-size:30px;margin-bottom:14px}
+.panel li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:11px 0;align-items:baseline}
+.panel li b{font-weight:600;line-height:1.4}
+.panel li b small{font-weight:400;color:var(--soft);font-size:14px;margin-left:4px;white-space:nowrap}
+.panel li p{grid-column:1/-1;font-size:15px;line-height:1.5;color:var(--soft);max-width:42ch;padding-right:40px}
+.fine{font-size:15px;color:var(--soft);max-width:72ch}
+
+/* visita */
+.visit{background:var(--mist);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px clamp(30px,8vw,140px)}
+.visit address{font-style:normal;font-size:clamp(18px,1.5vw,21px);line-height:1.65;margin:30px 0 36px;color:#465148}
+.visit address a{text-decoration-color:var(--sage);text-underline-offset:6px;text-decoration-thickness:1px}
+.visit .cta{display:flex;flex-wrap:wrap;gap:12px}
+.visit .btn:not(.full){border-color:rgba(38,48,42,.35)}
+.hours{align-self:end}
+.hours div{display:grid;grid-template-columns:1fr auto;gap:18px;padding:13px 0;border-top:1px solid var(--line);color:var(--soft)}
+.hours div:last-child{border-bottom:1px solid var(--line)}
+.hours dd{text-align:right}
+.hours .now{color:var(--ink);font-weight:600}
+.hours .now .hm{margin-right:9px}
+
+footer{background:var(--deep);color:var(--dim);border-top:1px solid var(--dline);padding:40px var(--g) calc(40px + env(safe-area-inset-bottom,0px));font-size:15px}
+footer .logo{color:var(--pale)}
+footer .r{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline}
+footer a:not(.logo){text-decoration-color:var(--dline);text-underline-offset:5px}
+footer details{margin-top:20px;max-width:90ch}
+footer summary{cursor:pointer;padding:6px 0}
+footer details p{margin-top:8px;line-height:1.9}
+.bar{display:none}
+
+@media (max-width:1100px){.panels{columns:2}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  header{height:62px}
+  header nav,header .btn{display:none}
+  .hero{position:relative;grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 118px)}
+  .stand{position:absolute;inset:0}
+  .hero{color:#fff}
+  .hero .txt{position:relative;z-index:2;align-self:end;padding:0 var(--g) 34px;pointer-events:none}
+  .hero .txt a{pointer-events:auto}
+  .hero h1{font-size:clamp(54px,16.5vw,120px)}
+  .hero .lede{margin-top:18px;color:#fff}
+  .hero .cta{margin-top:24px}
+  .hero .cta .btn:not(.full){border-color:rgba(255,255,255,.6)}
+  .hero .cta .btn.full{background:#fff;border-color:#fff;color:var(--ink)}
+  .hero .hoje{margin-top:20px;color:var(--cream)}
+  .reel::after{background:linear-gradient(180deg,rgba(31,41,35,.1) 12%,rgba(31,41,35,.66) 40%,rgba(31,41,35,.95))}
+  .reel .lab{display:none}
+  .reel .segs{top:18px;bottom:auto;left:var(--g);right:var(--g)}
+  .top,.visit{grid-template-columns:minmax(0,1fr)}
+  .rod table{table-layout:fixed}
+  .rod th,.rod td{padding:11px 2px}
+  .rod th:first-child,.rod td:first-child{width:46%}
+  .rod thead th{padding:0 0 18px}
+  .rod thead b{font-size:14px}
+  .rod thead strong{font-size:16px}
+  .tile{width:64vw;max-width:300px}
+  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--paper);color:var(--ink)}
+  .bar a{display:grid;place-items:center;min-height:56px;font-weight:500;text-decoration:none}
+  .bar a+a{background:var(--leaf);color:#fff;font-weight:600}
+  footer{padding-bottom:104px}
+}
+@media (max-width:660px){.panels{columns:1}.panel{padding-bottom:46px}.rules{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sabores">Saltar para o conteúdo</a>
+<header>
+  <a class="logo" href="#topo" aria-label="Amore, início">am<svg class="oh" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100ZM50 77C19 56 22 32 37 32C44 32 48 36 50 42C52 36 56 32 63 32C78 32 81 56 50 77Z"/></svg>re</a>
+  <nav aria-label="Principal"><a href="#sabores">Sabores</a><a href="#ementa">Ementa</a><a href="menu.html">Menu em vídeo</a><a href="#visita">Visitar</a></nav>
+  <a class="btn full" data-mapa>Como chegar</a>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="txt">
+      <h1>Vai um amore?</h1>
+      <p class="lede">Gelado artesanal feito na loja, waffles, crepes e milkshakes nas Colinas do Cruzeiro, em Odivelas.</p>
+      <div class="cta"><a class="btn full" href="menu.html">Ver o menu em vídeo</a><a class="btn" data-mapa>Como chegar</a></div>
+      <p class="hoje num" id="hoje"></p>
+    </div>
+    <div class="stand"><a class="reel" id="reel" href="menu.html"></a></div>
+  </div>
+
+  <section class="rod" id="sabores">
+    <div class="top"><h2>Os sabores mudam todos os dias</h2><p>Depende dos ingredientes que chegam à loja. Estes são alguns dos que já passaram pela vitrina; os de hoje, só vendo ao balcão.</p></div>
+    <table>
+      <caption class="sr">Sabores e tipo de gelado</caption>
+      <thead><tr><th scope="col">Sabor</th><th scope="col"><strong>Gelado cremoso</strong></th><th scope="col"><strong>Sorvete de fruta</strong></th></tr></thead>
+      <tbody id="rod-body"></tbody>
+    </table>
+    <ul class="rules">
+      <li><b>Feito na loja</b>O gelado é artesanal e preparado aqui.</li>
+      <li><b>Há sorvete vegan</b>O de morango é um deles.</li>
+      <li><b>Desde 2012</b>Sabores tropicais, com um toque africano.</li>
+      <li><b>Também para levar</b>Pergunta pelas caixas de gelado.</li>
+    </ul>
+  </section>
+
+  <section class="vid" id="video" aria-labelledby="h-vid">
+    <div class="top"><h2 id="h-vid">Escolhe com os olhos</h2><div><p>O menu passa como um reel. Desliza, guarda os favoritos e faz a tua lista para mostrar ao balcão. Sem ideias? A roleta escolhe o sabor.</p><a class="btn" href="menu.html">Abrir o menu em vídeo</a></div></div>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Produtos em vídeo"></div>
+  </section>
+
+  <section id="ementa">
+    <div class="top"><h2>Tudo o que há</h2><p>Para sabores do dia e preços, passa na loja ou liga <a class="num" href="tel:+351210145875">21 014 5875</a>. Tens alergias? Fala connosco antes de pedir.</p></div>
+    <nav class="jump" id="jump" aria-label="Categorias da ementa"></nav>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section class="visit" id="visita">
+    <div>
+      <h2>Aparece</h2>
+      <address>Rua Pulido Valente 20<br>2675-688 Odivelas<br><a class="num" href="tel:+351210145875">21 014 5875</a></address>
+      <div class="cta"><a class="btn full" data-mapa>Como chegar</a><a class="btn" data-insta>Instagram</a></div>
+    </div>
+    <dl class="hours" id="hours"></dl>
+  </section>
+</main>
+
+<footer>
+  <div class="r"><a class="logo" href="#topo" aria-label="Amore, voltar ao topo">am<svg class="oh" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100ZM50 77C19 56 22 32 37 32C44 32 48 36 50 42C52 36 56 32 63 32C78 32 81 56 50 77Z"/></svg>re</a><span>Rua Pulido Valente 20, Odivelas</span><a href="menu.html">Menu em vídeo</a><a href="menu.html#dono">Área da casa</a></div>
+  <details><summary>Créditos dos vídeos</summary><p id="cred">Vídeos ilustrativos do Pexels; não mostram os produtos da casa. </p></details>
+</footer>
+<nav class="bar" aria-label="Atalhos"><a href="menu.html">Menu em vídeo</a><a data-mapa>Como chegar</a></nav>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DADOS, $ = function (s) { return document.querySelector(s); };
+  var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EUR = { format: D.preco }, HM = '<svg class="hm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.6 16 2.3 11.4C.7 8.2 2.3 4.6 5.7 4.2 8 3.9 10 5.1 12 7.4c2-2.3 4-3.5 6.3-3.2 3.4.4 5 4 3.4 7.2C19.4 16 12 20.5 12 20.5z"/></svg>';
+  function el(t, c, txt) { var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; }
+  function prato(id) { return D.PRATOS.find(function (p) { return p.id === id; }); }
+  function video(key) {
+    var v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.dataset.src = D.VIDEOS[key].mp4; v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', function () { v.classList.add('ready'); }); return v;
+  }
+  function play(v) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); }
+
+  document.querySelectorAll('[data-insta]').forEach(function (a) { a.href = D.INSTAGRAM; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-mapa]').forEach(function (a) { a.href = D.MAPA; a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* reel da abertura: um prato de cada vez, só o visível toca */
+  var reel = $('#reel'), ids = ['cone', 'waffle', 'milkshake', 'taca'], cur = -1, inView = true;
+  var segs = el('span', 'segs'), lab = el('span', 'lab'), frames = ids.map(function (id) {
+    var p = prato(id), key = p.video, f = el('span', 'fr');
+    f.style.backgroundImage = 'url("' + D.img(key, 900, 1200) + '")'; f.append(video(key)); reel.append(f); segs.append(el('i')); return f;
+  });
+  reel.append(segs, lab);
+  function show(i) {
+    cur = i; var p = prato(ids[i]);
+    frames.forEach(function (f, j) { var v = f.firstChild; f.classList.toggle('on', j === i); segs.children[j].classList.toggle('on', j <= i); if (j !== i) v.pause(); else if (!STILL && inView) play(v); });
+    lab.replaceChildren(el('b', '', p.name)); var s = el('span'); s.append(el('span', 'num', EUR.format(p.price))); lab.append(s);
+    reel.href = 'menu.html?p=' + p.id; reel.setAttribute('aria-label', [p.name, EUR.format(p.price)].filter(Boolean).join(', ') + '. Ver no menu em vídeo');
+  }
+  show(0);
+  if (!STILL) setInterval(function () { if (inView && !document.hidden && !reel.matches(':hover,:focus-visible')) show((cur + 1) % ids.length); }, 5500);
+  new IntersectionObserver(function (e) { inView = e[0].isIntersecting; var v = frames[cur].firstChild; if (!inView) v.pause(); else if (!STILL) play(v); }).observe(reel);
+
+  /* tabela dos sabores */
+  D.PRATOS.filter(function (p) { return p.cat === 'Sabores'; }).forEach(function (p) {
+    var tr = el('tr'), th = el('th', '', p.name); th.scope = 'row'; if (p.vegan) th.append(el('small', '', 'vegan')); tr.append(th);
+    ['creme', 'fruta'].forEach(function (t) { var td = el('td'), sim = p.tipo === t; td.innerHTML = sim ? HM : '<span class="n" aria-hidden="true">–</span>'; td.append(el('span', 'sr', sim ? 'Sim' : 'Não')); tr.append(td); });
+    $('#rod-body').append(tr);
+  });
+
+  /* tira de vídeos: toca ao passar o rato ou, no toque, o que está mais ao centro */
+  var strip = $('#strip'), HOVER = matchMedia('(hover:hover)').matches;
+  ['waffle', 'cone', 'crepe', 'milkshake', 'taca', 'maracuja', 'tosta', 'morango', 'cafe'].forEach(function (id) {
+    var p = prato(id), a = el('a', 'tile'), s = el('span', 'cp'), ph = el('span', 'ph'), v = video(p.video);
+    a.href = 'menu.html?p=' + id; ph.dataset.bg = D.img(p.video, 480, 704); s.append(el('b', '', p.name), el('em', 'num', EUR.format(p.price))); ph.append(v); a.append(ph, s); strip.append(a);
+    if (HOVER && !STILL) { ['mouseenter', 'focus'].forEach(function (e) { a.addEventListener(e, function () { play(v); }); }); ['mouseleave', 'blur'].forEach(function (e) { a.addEventListener(e, function () { v.pause(); }); }); }
+  });
+  var bg = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.style.backgroundImage = 'url("' + e.target.dataset.bg + '")'; bg.unobserve(e.target); } }); }, { rootMargin: '1500px' });
+  [].forEach.call(strip.children, function (a) { bg.observe(a.firstChild); });
+  if (!HOVER && !STILL) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target.querySelector('video'); if (e.intersectionRatio >= .75) play(v); else v.pause(); }); }, { threshold: [0, .75] });
+    [].forEach.call(strip.children, function (a) { io.observe(a); });
+  }
+
+  /* ementa escrita */
+  var grupos = D.CATS.map(function (c) {
+    return { nome: c, itens: D.PRATOS.filter(function (p) { return p.cat === c; }).map(function (p) { return [p.name, p.price, p.desc.replace(/\.$/, ''), p.un]; }) };
+  });
+  grupos.forEach(function (g, i) {
+    var id = 'c' + i, s = el('div', 'panel'), ul = el('ul'); s.id = id; s.append(el('h3', '', g.nome));
+    g.itens.forEach(function (it) {
+      var li = el('li'), b = el('b', '', it[0]); if (it[3]) b.append(' ', el('small', '', it[3]));
+      li.append(b, el('span', 'num', EUR.format(it[1]))); if (it[2]) li.append(el('p', '', it[2])); ul.append(li);
+    });
+    s.append(ul); $('#panels').append(s);
+    var a = el('a', '', g.nome); a.href = '#' + id; $('#jump').append(a);
+  });
+
+  /* horário (hora de Lisboa) */
+  var J = ['13:00 às 20:00'], F = ['13:00 às 21:00'], H = [['Segunda', null], ['Terça', J], ['Quarta', J], ['Quinta', J], ['Sexta', F], ['Sábado', F], ['Domingo', J]];
+  var wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Lisbon', weekday: 'short' }).format(new Date()));
+  H.forEach(function (h, i) { var d = el('div', i === wd ? 'now' : ''), dd = el('dd', 'num'); (h[1] || ['Encerrado']).forEach(function (t, k) { if (k) dd.append(el('br')); dd.append(t); }); var dt = el('dt', '', h[0] + (i === wd ? ', hoje' : '')); if (i === wd) dt.insertAdjacentHTML('afterbegin', HM); d.append(dt, dd); $('#hours').append(d); });
+  $('#hoje').textContent = H[wd][1] ? 'Hoje: ' + H[wd][1].join(' e ') : 'Hoje, segunda, estamos encerrados';
+  if (H[wd][1]) $('#hoje').style.whiteSpace = 'normal';
+
+  /* créditos */
+  var cr = $('#cred'); Object.keys(D.VIDEOS).forEach(function (k, i) { var v = D.VIDEOS[k], a = el('a', '', v.nome); a.href = v.fonte; a.target = '_blank'; a.rel = 'noopener'; cr.append(i ? '; ' : '', a, ' de ' + v.autor); });
+})();
+</script>
+</body>
+</html>
