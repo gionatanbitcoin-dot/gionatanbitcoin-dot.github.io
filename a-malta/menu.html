@@ -350,11 +350,11 @@ input.sr:focus-visible + label{outline:2px solid var(--accent);outline-offset:3p
 .pitch{color:#EFE9E1}.pitch p{color:#BDB2A7}.pitch li b{color:#F0D3A4;font-size:20px}.pitch a{color:#EFE9E1;font-weight:600;text-underline-offset:4px}
 .pitch h1{color:#EFE9E1;font-size:60px}
 .montage{position:absolute;inset:0;overflow:hidden;isolation:isolate}
-.foto{position:absolute;inset:0;opacity:0;will-change:opacity}
-.foto.prev{opacity:1}
-.foto.on{opacity:1;z-index:1}
+.foto{position:absolute;inset:0;visibility:hidden}
+.foto.on{visibility:visible}
+.slide:not(.on) .foto img{animation:none}
 .foto.on.fade{animation:fotoin .5s ease both}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;backface-visibility:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kb0 img{animation:kb0 4.2s linear both}.kb1 img{animation:kb1 4.2s linear both}.kb2 img{animation:kb2 4.2s linear both}
 @keyframes fotoin{from{opacity:0}}
 @keyframes kb0{from{transform:scale(1.02)}to{transform:scale(1.2)}}
@@ -629,10 +629,11 @@ input.sr:focus-visible + label{outline:2px solid var(--accent);outline-offset:3p
   }
   function passaFoto(box) {
     var fs = box.children, prox = box._im && box._im[(box._i + 1) % fs.length]; if (fs.length < 2 || !prox || !prox._ok) return;
-    [].forEach.call(fs, function (f) { if (!f.classList.contains('on')) f.className = 'foto'; });
-    var a = fs[box._i]; a.className = a.className.replace(' on', ' prev').replace(' fade', '');
-    box._i = (box._i + 1) % fs.length; box._k = (box._k + 1) % 3;
-    fs[box._i].className = 'foto on fade kb' + box._k;
+    /* a foto que está à vista não se altera; a nova entra por cima e só depois a antiga se esconde */
+    var a = fs[box._i];
+    [].forEach.call(fs, function (f) { if (f !== a) f.className = 'foto'; });
+    box._i = (box._i + 1) % fs.length; box._k = (box._k + 1) % 3; box._z = (box._z || 1) + 1;
+    var b = fs[box._i]; b.style.zIndex = box._z; b.className = 'foto on fade kb' + box._k;
   }
   if (!NOMOTION) setInterval(function () {
     if (document.hidden || S.view !== 'cliente') return;
