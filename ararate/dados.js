@@ -61,6 +61,8 @@ window.DADOS = (function () {
   };
 
   VIDEOS.picada.ate = 5.5;   /* a seguir aparecem asas de frango */
+  VIDEOS.grao.ate = 5;       /* a seguir só se veem cenouras */
+  VIDEOS.choux.ate = 7;      /* no fim a sobremesa já está desfeita */
   VIDEOS.cacarola.zoom = 1.55; VIDEOS.cacarola.origem = '45% 82%'; /* aproxima para deixar de fora uma marca ao fundo */
 
   var P = 'Pão e couvert', S = 'Sopas e saladas', F = 'Entradas frias', Q = 'Entradas quentes', M = 'Pratos principais', K = 'Khorovats', D = 'Sobremesas', W = 'Vinhos';
