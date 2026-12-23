@@ -225,7 +225,7 @@ footer details p{margin-top:8px;line-height:1.9}
 
 <footer>
   <div class="r"><a class="logo" href="#topo">A Malta</a><span>Avenida Magalhães Coutinho 12, Loja 1, Odivelas</span><a href="menu.html">Menu em vídeo</a><a href="menu.html#dono">Área da casa</a></div>
-  <details><summary>Créditos dos vídeos</summary><p id="cred">Vídeos ilustrativos do Pexels; não mostram os pratos da casa. </p></details>
+  <details><summary>Créditos dos vídeos e das fotografias</summary><p id="cred">Vídeos do Pexels e fotografias do Wikimedia Commons e do Flickr, recortadas e animadas. São ilustrativos: não mostram os pratos da casa. </p></details>
 </footer>
 <nav class="bar" aria-label="Atalhos"><a href="menu.html">Menu em vídeo</a><a data-reserva>Reservar</a></nav>
 
@@ -307,7 +307,7 @@ footer details p{margin-top:8px;line-height:1.9}
   if (H[wd][1]) $('#hoje').style.whiteSpace = 'normal';
 
   /* créditos */
-  var cr = $('#cred'); Object.keys(D.VIDEOS).forEach(function (k, i) { var v = D.VIDEOS[k], a = el('a', '', v.nome); a.href = v.fonte; a.target = '_blank'; a.rel = 'noopener'; cr.append(i ? '; ' : '', a, ' de ' + v.autor); });
+  var cr = $('#cred'); D.CREDITOS.forEach(function (v, i) { var a = el('a', '', v.nome); a.href = v.fonte; a.target = '_blank'; a.rel = 'noopener'; cr.append(i ? '; ' : '', a, ' de ' + v.autor); if (v.lic) { var l = el('a', '', v.lic); l.href = v.licUrl; l.target = '_blank'; l.rel = 'noopener license'; cr.append(' (', l, ')'); } });
 })();
 </script>
 </body>

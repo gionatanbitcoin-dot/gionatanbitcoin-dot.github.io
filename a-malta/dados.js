@@ -8,6 +8,14 @@ window.MALTA = (function () {
     return { nome: nome, mp4: V + mp4 + '.mp4', img: I + id + '/' + (img || 'pexels-photo-' + id) + '.jpeg?auto=compress&cs=tinysrgb&fit=crop', autor: autor, fonte: 'https://www.pexels.com/video/' + id + '/' };
   }
 
+  /* Montagem de fotografias (licença livre), para pratos sem vídeo. ft(imagem, autor, licença, página de origem, enquadramento) */
+  var CC = { 'CC BY 2.0': 'by/2.0/', 'CC BY-SA 2.0': 'by-sa/2.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY-SA 4.0': 'by-sa/4.0/' };
+  function ft(src, autor, lic, fonte, pos) {
+    if (src.indexOf('http')) src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/' + src + '/960px-' + src.split('/').pop();
+    return { src: src, autor: autor, lic: lic, licUrl: CC[lic] ? 'https://creativecommons.org/licenses/' + CC[lic] : 'https://creativecommons.org/publicdomain/zero/1.0/', fonte: fonte.indexOf('http') ? 'https://commons.wikimedia.org/wiki/File:' + fonte : fonte, pos: pos };
+  }
+  function fotos(nome, lista) { return { nome: nome, fotos: lista }; }
+
   /* Vídeos de banco (Pexels, uso comercial livre). Ilustram o tipo de prato; não são os pratos da casa. */
   var VIDEOS = {
     'ribs-chama': v('Costela flamejada', '35517091/15047401_1080_1920_25fps', '', 'Nadin Sh'),
@@ -42,21 +50,45 @@ window.MALTA = (function () {
     sangria: v('Fruta no copo', '7185875/7185875-hd_720_1280_30fps', 'antioxidant-balanced-diet-berry-beverage-7185875', 'Nataliya Vaitkevich'),
     citrinos: v('Citrinos a serem espremidos', '35054297/14849512_1080_1920_60fps', '', 'Rahime Gül'),
     cafe: v('Café a ser tirado', '5095328/5095328-hd_1080_1920_25fps', '', 'cottonbro studio'),
-    vinho: v('Vinho tinto a ser servido', '28245283/12338561_1080_1920_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado')
+    vinho: v('Vinho tinto a ser servido', '28245283/12338561_1080_1920_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado'),
+    'aneis-cebola': v('Anéis de cebola a fritar', '8880954/8880954-hd_1366_720_25fps', '', 'Ron Lach'),
+    pasteis: v('Pastéis fritos', '37118386/15724516_1080_1920_60fps', '', 'PresetsPix'),
+    'flor-cebola': fotos('Flor de cebola', [
+      ft('https://live.staticflickr.com/4089/5021543677_6ddddb5a14_b.jpg', 'Charlie Anzman', 'CC BY 2.0', 'https://www.flickr.com/photos/60309429@N00/5021543677'),
+      ft('https://live.staticflickr.com/3313/3229674129_a89b155842_b.jpg', 'NWharry', 'CC BY 2.0', 'https://www.flickr.com/photos/8888448@N02/3229674129')]),
+    coxinhas: fotos('Coxinhas', [
+      ft('d/d6/%282014-11-22%29_La_Donosti_-_Agudos_-_Coxinha_de_Leitoa_Romerito_Pontes_%2815870107515%29.jpg', 'Romerito Pontes', 'CC BY 2.0', '(2014-11-22)_La_Donosti_-_Agudos_-_Coxinha_de_Leitoa_Romerito_Pontes_(15870107515).jpg'),
+      ft('https://live.staticflickr.com/3756/13818788713_2b84be019d_b.jpg', 'Carlos Varela', 'CC BY 2.0', 'https://www.flickr.com/photos/39558803@N00/13818788713'),
+      ft('https://live.staticflickr.com/147/347193328_dceb9ac52d_b.jpg', 'Thomas Locke Hobbs', 'CC BY-SA 2.0', 'https://www.flickr.com/photos/22185138@N00/347193328')]),
+    parmegiana: fotos('Frango à parmegiana', [
+      ft('1/12/Chicken_parmigiana.jpg', 'Tristan Kenney', 'CC BY 2.0', 'Chicken_parmigiana.jpg'),
+      ft('f/f8/Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg', 'Bahnfrend', 'CC BY-SA 4.0', 'Chicken_Parmigiana,_Bar_Apothecary,_2026_(01).jpg'),
+      ft('d/d8/Chicken_parmigiana_with_a_side_of_rigatoni_pasta.jpg', 'Gatorfan252525', 'CC BY-SA 4.0', 'Chicken_parmigiana_with_a_side_of_rigatoni_pasta.jpg')]),
+    banoffe: fotos('Banoffe', [
+      ft('a/ac/Banoffeepie.jpg', 'Glen MacLarty', 'CC BY 2.0', 'Banoffeepie.jpg'),
+      ft('3/3b/Banoffee_pie_with_chocolate_dusting%2C_January_2009.jpg', 'Sarah', 'CC BY 2.0', 'Banoffee_pie_with_chocolate_dusting,_January_2009.jpg'),
+      ft('f/f3/Banoffee_pie_layers%2C_February_2008.jpg', 'FotoosVanRobin', 'CC BY-SA 2.0', 'Banoffee_pie_layers,_February_2008.jpg')]),
+    cheesecake: fotos('Cheesecake de Oreo', [
+      ft('5/5d/Oreo_Cheesecake_-_Garden_Caf%C3%A9_Brighton_2025-04-07.jpg', 'Andy Li', 'CC0', 'Oreo_Cheesecake_-_Garden_Café_Brighton_2025-04-07.jpg'),
+      ft('https://upload.wikimedia.org/wikipedia/commons/a/a3/Oreo-mini-cheesecake.jpg', 'Ina, New York', 'CC BY 2.0', 'Oreo-mini-cheesecake.jpg', '65% center'),
+      ft('d/d8/Baked_cheesecake_with_Oreo_-_Spring_Cafe_2026-11-16.jpg', 'Andy Li', 'CC0', 'Baked_cheesecake_with_Oreo_-_Spring_Cafe_2026-11-16.jpg')])
   };
 
-  /* Pratos que aparecem no menu em vídeo. Sem "video", o prato mostra um cartão tipográfico. */
+  /* rodízio das crianças: imagens de três vídeos que já cá estão (creditados acima) */
+  VIDEOS.criancas = fotos('Mini hambúrgueres, frango e batatas', ['nuggets', 'batata-queijo', 'burger-meio'].map(function (k) { return { src: VIDEOS[k].img + '&w=630&h=1200' }; }));
+
+  /* Pratos que aparecem no menu em vídeo. "video" é uma chave de VIDEOS: um vídeo ou uma montagem de fotos. */
   var PRATOS = [
     { id: 'rod-malta', cat: 'Rodízios', name: 'Rodízio A Malta', desc: 'Pão da casa, flor de cebola, batatas com cheddar e costela, pastéis de 3 queijos e de costela, anéis de cebola, palitos de mozzarella, coxinhas de frango na chapa e mini hambúrgueres.', price: 16.9, video: 'petiscos-perto', meat: true, share: true },
     { id: 'rod-especial', cat: 'Rodízios', name: 'Rodízio Especial', desc: 'Pão da casa, flor de cebola, batatas com cheddar e costela, costela de porco, maminha, arroz, feijão preto, pastéis de 3 queijos e de costela, anéis de cebola e palitos de mozzarella.', price: 21.75, video: 'ribs-tabua', meat: true, share: true },
     { id: 'rod-premium', cat: 'Rodízios', name: 'Rodízio Premium', desc: 'Tudo o que vem no Especial, mais picanha.', price: 24.9, video: 'corte-carne', meat: true, share: true },
-    { id: 'rod-criancas', cat: 'Rodízios', name: 'Rodízio crianças', desc: 'Dos 4 aos 10 anos.', price: 12.9, kids: true },
+    { id: 'rod-criancas', cat: 'Rodízios', name: 'Rodízio crianças', desc: 'Dos 4 aos 10 anos.', price: 12.9, video: 'criancas', kids: true },
 
     { id: 'pao', cat: 'Entradas', name: 'Pão da casa', desc: '', price: 2.5, video: 'pao', veg: true },
-    { id: 'onion-flower', cat: 'Entradas', name: 'Onion flower', desc: 'Flor de cebola panada com molho cocktail.', price: 9.9, veg: true, share: true },
-    { id: 'onion-rings', cat: 'Entradas', name: 'Onion rings', un: '10 un', desc: 'Aros de cebola com molho cocktail.', price: 7.9, veg: true, share: true },
-    { id: 'coxinhas', cat: 'Entradas', name: 'Coxinhas da malta', un: '4 un', desc: 'Coxinhas de frango com catupiry, na chapa.', price: 9.9, meat: true },
-    { id: 'pasteis', cat: 'Entradas', name: 'Pastéis da malta', un: '4 un', desc: 'Ribs, frango ou 3 queijos.', price: 9.9 },
+    { id: 'onion-flower', cat: 'Entradas', name: 'Onion flower', desc: 'Flor de cebola panada com molho cocktail.', price: 9.9, video: 'flor-cebola', veg: true, share: true },
+    { id: 'onion-rings', cat: 'Entradas', name: 'Onion rings', un: '10 un', desc: 'Aros de cebola com molho cocktail.', price: 7.9, video: 'aneis-cebola', veg: true, share: true },
+    { id: 'coxinhas', cat: 'Entradas', name: 'Coxinhas da malta', un: '4 un', desc: 'Coxinhas de frango com catupiry, na chapa.', price: 9.9, video: 'coxinhas', meat: true },
+    { id: 'pasteis', cat: 'Entradas', name: 'Pastéis da malta', un: '4 un', desc: 'Ribs, frango ou 3 queijos.', price: 9.9, video: 'pasteis' },
     { id: 'malta-snack', cat: 'Entradas', name: 'Malta snack', un: '6 un', desc: 'Palitos de queijo mozzarella com geleia de pimenta.', price: 7.9, video: 'bolinhas', veg: true, hot: true },
     { id: 'crispy-chicken', cat: 'Entradas', name: 'Crispy chicken', un: '6 un', desc: 'Tirinhas de frango empanado com molhos.', price: 9.9, video: 'frango-crocante', meat: true },
     { id: 'maltatas-bacon', cat: 'Entradas', name: 'Maltatas bacon', desc: 'Batatas com cheddar e bacon.', price: 9.9, video: 'batata-queijo', meat: true },
@@ -66,7 +98,7 @@ window.MALTA = (function () {
     { id: 'ribs-malta', cat: 'Do chef', name: 'Ribs da malta', desc: 'Costela de porco com fritas e arroz. Barbecue, cream cheese ou mostarda e mel.', price: 22.9, video: 'ribs', meat: true, featured: true },
     { id: 'maminha', cat: 'Do chef', name: 'Maminha', desc: 'Maminha acompanhada de arroz e batata frita.', price: 16.9, video: 'maminha', meat: true },
     { id: 'picanha-cheese', cat: 'Do chef', name: 'Picanha cheese', desc: 'Picanha acompanhada de batatas ao murro e queijo coalho.', price: 24.9, video: 'picanha', meat: true },
-    { id: 'parmegiana', cat: 'Do chef', name: 'Frango à parmegiana', desc: 'Parmegiana de frango com batatas fritas e arroz.', price: 16.9, meat: true },
+    { id: 'parmegiana', cat: 'Do chef', name: 'Frango à parmegiana', desc: 'Parmegiana de frango com batatas fritas e arroz.', price: 16.9, video: 'parmegiana', meat: true },
     { id: 'moqueca', cat: 'Do chef', name: 'Moqueca de peixe', desc: 'Ensopado de filés de peixe com arroz.', price: 22.9, video: 'moqueca' },
     { id: 'caesar', cat: 'Do chef', name: 'Salada caesar', desc: 'Alface, croutons, frango, molho caesar e queijo parmesão.', price: 13.9, video: 'caesar', meat: true },
 
@@ -79,9 +111,9 @@ window.MALTA = (function () {
     { id: 'mini-hamburgueres', cat: 'Para a maltinha', name: 'Mini hambúrgueres', un: '2 un', desc: '2 mini hambúrgueres com queijo, molho e batata frita.', price: 11.9, video: 'mini-burgers', meat: true, kids: true },
     { id: 'nuggets', cat: 'Para a maltinha', name: 'Malta nuggets', desc: 'Nuggets de frango, arroz e batata frita.', price: 11.9, video: 'nuggets', meat: true, kids: true },
 
-    { id: 'banoffe', cat: 'Sobremesas', name: 'Banoffe', desc: '', price: 4.9, sweet: true },
+    { id: 'banoffe', cat: 'Sobremesas', name: 'Banoffe', desc: '', price: 4.9, video: 'banoffe', sweet: true },
     { id: 'mousse', cat: 'Sobremesas', name: 'Mousse de maracujá', desc: 'Com ganache de chocolate.', price: 4.9, video: 'maracuja', sweet: true },
-    { id: 'cheesecake', cat: 'Sobremesas', name: 'Cheesecake de Oreo', desc: '', price: 4.5, sweet: true },
+    { id: 'cheesecake', cat: 'Sobremesas', name: 'Cheesecake de Oreo', desc: '', price: 4.5, video: 'cheesecake', sweet: true },
     { id: 'brownie', cat: 'Sobremesas', name: 'Brownie', desc: 'Brownie de chocolate acompanhado de gelado de baunilha.', price: 9.9, video: 'brownie', sweet: true },
     { id: 'gelados', cat: 'Sobremesas', name: 'Gelados', desc: 'Baunilha ou chocolate.', price: 3.5, video: 'gelado', sweet: true },
 
@@ -113,6 +145,10 @@ window.MALTA = (function () {
     TEL: '+351 937 117 097',
     RESERVA: 'https://www.thefork.pt/restaurante/a-malta-r849748',
     MAPA: 'https://www.google.com/maps/search/?api=1&query=A%20Malta%20Restaurante%2C%20Avenida%20Magalh%C3%A3es%20Coutinho%2012%2C%202675-655%20Odivelas',
-    img: function (key, w, h) { return VIDEOS[key] ? VIDEOS[key].img + '&w=' + w + '&h=' + h : ''; }
+    CREDITOS: Object.keys(VIDEOS).reduce(function (r, k) {
+      var x = VIDEOS[k]; if (!x.fotos) return r.concat(x);
+      return r.concat(x.fotos.filter(function (f, i) { return f.autor && x.fotos.findIndex(function (g) { return g.fonte === f.fonte; }) === i; }).map(function (f) { return { nome: x.nome, autor: f.autor, lic: f.lic, licUrl: f.licUrl, fonte: f.fonte }; }));
+    }, []),
+    img: function (key, w, h) { return VIDEOS[key] && VIDEOS[key].fotos ? VIDEOS[key].fotos[0].src : VIDEOS[key] ? VIDEOS[key].img + '&w=' + w + '&h=' + h : ''; }
   };
 })();
