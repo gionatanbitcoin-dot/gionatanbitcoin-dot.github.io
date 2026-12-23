@@ -649,15 +649,23 @@ input.sr:focus-visible + label{outline:2px solid var(--accent);outline-offset:3p
     if (document.hidden || S.view !== 'cliente') return;
     $$(S.sheet ? '#sheet .montage' : '#feed .slide.on .montage').forEach(passaFoto);
   }, 2600);
+  /* em dados.js, um vídeo pode ter: ate (segundo em que volta ao início), de (segundo em que começa), zoom e origem (aproximação) */
+  function limita(vd, x) {
+    if (!x.ate && !x.de) return; var de = x.de || 0;
+    vd.addEventListener('loadedmetadata', function () { if (de) vd.currentTime = de; });
+    vd.addEventListener('timeupdate', function () { if (x.ate && vd.currentTime >= x.ate || vd.currentTime < de - .4) vd.currentTime = de; });
+  }
+  function aproxima(n, x) { if (x.zoom) { n.style.transform = 'scale(' + x.zoom + ')'; n.style.transformOrigin = x.origem || '50% 50%'; } }
   function mediaFor(m, v) {
     var media = el('div', { class: 'media' });
     if (m && m.photo) { media.append(el('img', { src: m.photo, alt: '', decoding: 'async' })); return media; }
     var key = v || (m && m.video);
     if (!key || !D.VIDEOS[key]) { media.append(el('div', { class: 'plain', 'aria-hidden': 'true', text: m ? m.name : "Ararate", style: "--n:" + (m ? m.name : "Ararate").split(" ").reduce(function (a, w) { return Math.max(a, w.length); }, 4) })); return media; }
-    if (D.VIDEOS[key].zoom) { media.style.transform = 'scale(' + D.VIDEOS[key].zoom + ')'; media.style.transformOrigin = '45% 82%'; }
+    aproxima(media, D.VIDEOS[key]);
     if (D.VIDEOS[key].fotos) { media.append(montage(D.VIDEOS[key].fotos)); return media; }
     media.style.backgroundImage = 'url("' + D.img(key, 630, 1200) + '")';
     var vd = el('video', { loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true', 'data-src': D.VIDEOS[key].mp4, disablepictureinpicture: true });
+    limita(vd, D.VIDEOS[key]);
     vd.muted = true; vd.defaultMuted = true; vd.setAttribute('muted', '');
     vd.addEventListener('playing', function () { vd.classList.add('ready'); });
     media.append(vd);
@@ -896,7 +904,7 @@ input.sr:focus-visible + label{outline:2px solid var(--accent);outline-offset:3p
     else if (D.VIDEOS[it.video] && D.VIDEOS[it.video].fotos) { var hm = montage(D.VIDEOS[it.video].fotos); carregaFotos(hm); hero.append(hm); }
     else if (D.VIDEOS[it.video]) {
       var hv = el('video', { loop: true, playsinline: true, autoplay: true, 'aria-hidden': 'true' }); hv.muted = true; hv.setAttribute('muted', ''); hero.append(hv);
-      hv.src = D.VIDEOS[it.video].mp4;
+      limita(hv, D.VIDEOS[it.video]); aproxima(hv, D.VIDEOS[it.video]); hv.src = D.VIDEOS[it.video].mp4;
     }
     sheetShell([el('div', { class: 'scroll-y' }, [hero, el('div', { class: 'body' }, [
       el('p', { class: 'eyeb', text: it.cat }),

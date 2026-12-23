@@ -246,6 +246,9 @@ footer details p{margin-top:8px;line-height:1.9}
   function prato(id) { return D.PRATOS.find(function (p) { return p.id === id; }); }
   function video(key) {
     var v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.dataset.src = D.VIDEOS[key].mp4; v.setAttribute('aria-hidden', 'true');
+    var x = D.VIDEOS[key], de = x.de || 0;
+    if (x.ate || de) { v.addEventListener('loadedmetadata', function () { if (de) v.currentTime = de; }); v.addEventListener('timeupdate', function () { if (x.ate && v.currentTime >= x.ate || v.currentTime < de - .4) v.currentTime = de; }); }
+    if (x.zoom) { v.style.transform = 'scale(' + x.zoom + ')'; v.style.transformOrigin = x.origem || '50% 50%'; }
     v.addEventListener('playing', function () { v.classList.add('ready'); }); return v;
   }
   function play(v) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); }

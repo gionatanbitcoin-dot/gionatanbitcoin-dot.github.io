@@ -18,41 +18,41 @@ window.MALTA = (function () {
 
   /* Vídeos de banco (Pexels, uso comercial livre). Ilustram o tipo de prato; não são os pratos da casa. */
   var VIDEOS = {
-    'ribs-chama': v('Costela flamejada', '35517091/15047401_1080_1920_25fps', '', 'Nadin Sh'),
-    ribs: v('Costela glaceada', '35517092/15047395_1080_1920_25fps', '', 'Nadin Sh'),
-    'ribs-tabua': v('Costela na tábua', '34228444/14506633_1080_1920_60fps', '', 'Evgenij Mikhailov'),
+    'ribs-chama': v('Costela flamejada', '35517091/15047400_720_1280_25fps', '', 'Nadin Sh'),
+    ribs: v('Costela glaceada', '35517092/15047394_720_1280_25fps', '', 'Nadin Sh'),
+    'ribs-tabua': v('Costela na tábua', '34228444/14506632_720_1280_60fps', '', 'Evgenij Mikhailov'),
     maminha: v('Carne a ser fatiada', '7613574/7613574-hd_720_1280_24fps', 'food-on-the-table-food-prep-food-preparation-foodie-7613574', 'Los Muertos Crew'),
-    picanha: v('Carne fatiada na tábua', '35383193/14991811_1080_1920_30fps', '', 'Ro Man'),
-    'corte-carne': v('Chef a cortar carne', '39895902/17018588_1080_1920_30fps', '', 'Alexander Mass'),
-    moqueca: v('Ensopado de peixe', '35629815/15099491_1080_1920_30fps', '', 'Mallesh Baithi'),
-    caesar: v('Salada caesar', '34174980/14487810_1080_1920_60fps', '', 'Evgenij Mikhailov'),
+    picanha: v('Carne fatiada na tábua', '35383193/14991810_720_1280_30fps', '', 'Ro Man'),
+    'bife-ervas': v('Bife grelhado com ervas', '35517077/15047376_720_1280_25fps', '', 'Nadin Sh'),
+    moqueca: v('Ensopado de peixe', '35629815/15099490_720_1280_30fps', '', 'Mallesh Baithi'),
+    caesar: v('Salada caesar', '34174980/14487806_720_1280_60fps', '', 'Evgenij Mikhailov'),
     'burger-maos': v('Hambúrguer nas mãos', '19107070/19107070-hd_720_1280_30fps', 'burgers-19107070', 'The Castlebar'),
     'burger-queijo': v('Hambúrguer com queijo derretido', '19121680/19121680-hd_720_1280_30fps', '', 'Kuiyibo Campos'),
-    'burger-bacon': v('Hambúrguer com bacon e batatas', '29093927/12570659_1080_1920_30fps', '', 'Lucas Porras'),
+    cheeseburger: v('Cheeseburger com batatas', '19106944/19106944-hd_720_1280_30fps', 'beef-burger-cheeseburgers-dipping-sauce-19106944', 'The Castlebar'),
     'burger-frango': v('Hambúrguer de frango', '20416794/20416794-hd_720_1280_24fps', '', 'Agustina Tolosa'),
     'burger-meio': v('Hambúrguer cortado ao meio', '19302688/19302688-hd_720_1280_25fps', '', 'The Castlebar'),
     'mini-burgers': v('Mini hambúrgueres', '8477403/8477403-hd_720_1280_24fps', 'bbq-beef-beer-bread-8477403', 'Los Muertos Crew'),
-    bolinhas: v('Fritos de mozzarella', '35517101/15047417_1080_1920_25fps', '', 'Nadin Sh'),
-    petiscos: v('Fritos a serem molhados', '40304297/17216310_1080_1920_30fps', 'bitterballen-dutch-food-kroketten-40304297', 'Anh Nguyen'),
-    'petiscos-perto': v('Fritos de perto', '40304285/17216328_1080_1920_30fps', 'bitterballen-dutch-food-kroketten-40304285', 'Anh Nguyen'),
+    bolinhas: v('Fritos de mozzarella', '35517101/15047416_720_1280_25fps', '', 'Nadin Sh'),
+    petiscos: v('Fritos a serem molhados', '40304297/17216307_720_1280_30fps', 'bitterballen-dutch-food-kroketten-40304297', 'Anh Nguyen'),
+    'petiscos-perto': v('Fritos de perto', '40304285/17216325_720_1280_30fps', 'bitterballen-dutch-food-kroketten-40304285', 'Anh Nguyen'),
     'frango-crocante': v('Frango crocante', '9829921/9829921-hd_720_1280_25fps', '4k-video-chicken-breast-filet-fried-gourmet-9829921', '宇航 钱'),
-    nuggets: v('Frango panado com molho', '36712863/15561012_1080_1920_25fps', '', 'Max Griss'),
-    'batata-queijo': v('Batatas com queijo', '41189328/17642662_1080_1920_30fps', '', 'Umar Saudagar'),
+    nuggets: v('Frango panado com molho', '36712863/15561011_720_1280_25fps', '', 'Max Griss'),
+    'batata-queijo': v('Batatas com queijo', '41189328/17642661_720_1280_30fps', '', 'Umar Saudagar'),
     'batata-molho': v('Batatas com molho a cair', '18904823/18904823-hd_720_1280_24fps', 'background-bake-baker-bakery-18904823', 'Abdulrahman Mobaraki'),
-    pao: v('Pão a ser cortado', '36825699/15602675_1080_1920_25fps', '', 'Max Griss'),
+    pao: v('Pão a ser cortado', '36825699/15602674_720_1280_25fps', '', 'Max Griss'),
     maracuja: v('Maracujá fresco', '5945031/5945031-hd_1080_1920_25fps', '', 'Any Lane'),
-    brownie: v('Brownie com gelado', '36504178/15478967_1080_1920_30fps', '', 'Click In Awe'),
+    brownie: v('Brownie com gelado', '36504178/15478966_720_1280_30fps', '', 'Click In Awe'),
     gelado: v('Taça de gelado', '12662121/12662121-hd_720_1366_50fps', '', 'ahmet hamdi'),
-    caipirinha: v('Cocktail de lima', '5501754/5501754-hd_1080_1920_30fps', '', 'Natasha Filippovskaya'),
+    caipirinha: v('Cocktail de lima', '5501754/5501754-hd_720_1280_60fps', '', 'Natasha Filippovskaya'),
     mojito: v('Mojito', '5230365/5230365-hd_720_1280_25fps', 'alchohol-beverage-beverages-cocktail-bar-5230365', 'Denys Gromov'),
-    'frutos-vermelhos': v('Cocktails ao balcão', '29532479/12712687_1080_1920_30fps', '', 'Clément Proust'),
+    'frutos-vermelhos': v('Cocktails ao balcão', '29532479/12712686_720_1280_30fps', '', 'Clément Proust'),
     cerveja: v('Cerveja a ser tirada', '5847920/5847920-hd_720_1280_30fps', 'bar-bartender-beer-beer-cap-5847920', 'Pavel Danilyuk'),
     sangria: v('Fruta no copo', '7185875/7185875-hd_720_1280_30fps', 'antioxidant-balanced-diet-berry-beverage-7185875', 'Nataliya Vaitkevich'),
-    citrinos: v('Citrinos a serem espremidos', '35054297/14849512_1080_1920_60fps', '', 'Rahime Gül'),
+    citrinos: v('Citrinos a serem espremidos', '35054297/14849511_720_1280_60fps', '', 'Rahime Gül'),
     cafe: v('Café a ser tirado', '5095328/5095328-hd_1080_1920_25fps', '', 'cottonbro studio'),
-    vinho: v('Vinho tinto a ser servido', '28245283/12338561_1080_1920_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado'),
+    vinho: v('Vinho tinto a ser servido', '28245283/12338560_720_1280_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado'),
     'aneis-cebola': v('Anéis de cebola a fritar', '8880954/8880954-hd_1366_720_25fps', '', 'Ron Lach'),
-    pasteis: v('Pastéis fritos', '37118386/15724516_1080_1920_60fps', '', 'PresetsPix'),
+    pasteis: v('Pastéis fritos', '37118386/15724515_720_1280_60fps', '', 'PresetsPix'),
     'flor-cebola': fotos('Flor de cebola', [
       ft('https://live.staticflickr.com/4089/5021543677_6ddddb5a14_b.jpg', 'Charlie Anzman', 'CC BY 2.0', 'https://www.flickr.com/photos/60309429@N00/5021543677'),
       ft('https://live.staticflickr.com/3313/3229674129_a89b155842_b.jpg', 'NWharry', 'CC BY 2.0', 'https://www.flickr.com/photos/8888448@N02/3229674129')]),
@@ -74,6 +74,12 @@ window.MALTA = (function () {
       ft('d/d8/Baked_cheesecake_with_Oreo_-_Spring_Cafe_2026-11-16.jpg', 'Andy Li', 'CC0', 'Baked_cheesecake_with_Oreo_-_Spring_Cafe_2026-11-16.jpg')])
   };
 
+  /* acertos: de e ate escolhem o melhor troço (em segundos); zoom e origem aproximam a imagem */
+  VIDEOS.cheeseburger.de = 8.5;                                             /* antes disso o hambúrguer ainda está a ser montado */
+  VIDEOS['aneis-cebola'].de = 14; VIDEOS['aneis-cebola'].ate = 21;          /* o resto é só óleo a ferver */
+  VIDEOS.caipirinha.ate = 4.2; VIDEOS.caipirinha.zoom = 2; VIDEOS.caipirinha.origem = '50% 62%';   /* depois levam o copo */
+  VIDEOS['mini-burgers'].zoom = 1.55; VIDEOS['mini-burgers'].origem = '100% 75%';   /* menu das crianças: deixa a cerveja de fora */
+
   /* rodízio das crianças: imagens de três vídeos que já cá estão (creditados acima) */
   VIDEOS.criancas = fotos('Mini hambúrgueres, frango e batatas', ['nuggets', 'batata-queijo', 'burger-meio'].map(function (k) { return { src: VIDEOS[k].img + '&w=630&h=1200' }; }));
 
@@ -81,7 +87,7 @@ window.MALTA = (function () {
   var PRATOS = [
     { id: 'rod-malta', cat: 'Rodízios', name: 'Rodízio A Malta', desc: 'Pão da casa, flor de cebola, batatas com cheddar e costela, pastéis de 3 queijos e de costela, anéis de cebola, palitos de mozzarella, coxinhas de frango na chapa e mini hambúrgueres.', price: 16.9, video: 'petiscos-perto', meat: true, share: true },
     { id: 'rod-especial', cat: 'Rodízios', name: 'Rodízio Especial', desc: 'Pão da casa, flor de cebola, batatas com cheddar e costela, costela de porco, maminha, arroz, feijão preto, pastéis de 3 queijos e de costela, anéis de cebola e palitos de mozzarella.', price: 21.75, video: 'ribs-tabua', meat: true, share: true },
-    { id: 'rod-premium', cat: 'Rodízios', name: 'Rodízio Premium', desc: 'Tudo o que vem no Especial, mais picanha.', price: 24.9, video: 'corte-carne', meat: true, share: true },
+    { id: 'rod-premium', cat: 'Rodízios', name: 'Rodízio Premium', desc: 'Tudo o que vem no Especial, mais picanha.', price: 24.9, video: 'bife-ervas', meat: true, share: true },
     { id: 'rod-criancas', cat: 'Rodízios', name: 'Rodízio crianças', desc: 'Dos 4 aos 10 anos.', price: 12.9, video: 'criancas', kids: true },
 
     { id: 'pao', cat: 'Entradas', name: 'Pão da casa', desc: '', price: 2.5, video: 'pao', veg: true },
@@ -103,7 +109,7 @@ window.MALTA = (function () {
     { id: 'caesar', cat: 'Do chef', name: 'Salada caesar', desc: 'Alface, croutons, frango, molho caesar e queijo parmesão.', price: 13.9, video: 'caesar', meat: true },
 
     { id: 'chicken-honey', cat: 'Hambúrgueres', name: 'Chicken honey', desc: 'Frango crocante, mel, queijo coalho, bacon, alface, tomate e molho da malta.', price: 15.9, video: 'burger-frango', meat: true },
-    { id: 'malta-supreme', cat: 'Hambúrgueres', name: 'Malta supreme', desc: 'Carne, maionese de alho, cheddar, bacon, alface e tomate.', price: 15.9, video: 'burger-bacon', meat: true },
+    { id: 'malta-supreme', cat: 'Hambúrgueres', name: 'Malta supreme', desc: 'Carne, maionese de alho, cheddar, bacon, alface e tomate.', price: 15.9, video: 'cheeseburger', meat: true },
     { id: 'malta-burguer', cat: 'Hambúrgueres', name: 'Malta burguer', desc: 'Carne, maionese de alho, cheddar e mozzarella, acompanhado de anéis de cebola.', price: 14.9, video: 'burger-maos', meat: true },
     { id: 'picanha-burguer', cat: 'Hambúrgueres', name: 'Picanha burguer', desc: 'Hambúrguer de picanha, cebola caramelizada e molho de queijo gorgonzola.', price: 17.9, video: 'burger-queijo', meat: true },
     { id: 'ribs-burguer', cat: 'Hambúrgueres', name: 'Ribs burguer', desc: 'Costela desfiada, cheddar, mozzarella e barbecue.', price: 15.9, video: 'burger-meio', meat: true },

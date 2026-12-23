@@ -23,11 +23,11 @@ window.DADOS = (function () {
     cone: v('Gelado em cone', '5059604/5059604-hd_720_1366_30fps', '', 'ROMAN ODINTSOV'),
     taca: v('Taça com três bolas', '12662121/12662121-hd_720_1366_50fps', '', 'ahmet hamdi'),
     bolacha: v('Gelado em copo de bolacha', '19480315/19480315-hd_720_1280_60fps', 'dessert-food-gum-ice-cream-ball-19480315', 'Elchino portrait'),
-    waffle: v('Waffle com gelado de chocolate', '36170482/15339279_1080_1920_30fps', '', 'Narasimhan AVPL'),
-    crepe: v('Crepes com calda', '30877811/13202973_1080_1920_30fps', '', 'Nadin Sh'),
+    waffle: v('Waffle com gelado de chocolate', '36170482/15339278_720_1280_30fps', '', 'Narasimhan AVPL'),
+    crepe: v('Crepes com calda', '30877811/13202972_720_1280_30fps', '', 'Nadin Sh'),
     milkshake: v('Milkshake de chocolate', '6463443/6463443-hd_720_1280_30fps', '', 'alleksana'),
-    tosta: v('Tosta a ser feita', '37320881/15807707_1080_1920_30fps', '', 'Ummu'),
-    baunilha: v('Bola de baunilha', '31745144/13525410_1080_1920_30fps', '', 'Nadin Sh'),
+    tosta: v('Tosta a ser feita', '37320881/15807706_720_1280_30fps', '', 'Ummu'),
+    baunilha: v('Bola de baunilha', '31745144/13525406_720_1280_30fps', '', 'Nadin Sh'),
     affogato: v('Café sobre gelado', '40888188/17477980_1080_1920_30fps', 'cafe-coffee-salvador-san-salvador-40888188', 'Diego Lopez'),
     avelas: v('Avelãs', '7677695/7677695-hd_720_1280_25fps', 'abstract-abundance-acorn-background-7677695', 'Mikhail Nilov'),
     morango: v('Morangos', '7185875/7185875-hd_720_1280_30fps', 'antioxidant-balanced-diet-berry-beverage-7185875', 'Nataliya Vaitkevich'),
@@ -40,6 +40,8 @@ window.DADOS = (function () {
       ft('https://live.staticflickr.com/1913/30179753467_76bc9ef5a9_b.jpg', 'David Jackmanson', 'CC BY 2.0', 'https://www.flickr.com/photos/58301516@N00/30179753467'),
       ft('https://live.staticflickr.com/7151/6833890877_0efb544801_b.jpg', 'Mark Bonica', 'CC BY 2.0', 'https://www.flickr.com/photos/23119666@N03/6833890877')])
   };
+
+  VIDEOS.milkshake.de = 1.6;   /* no início o copo ainda está fora da imagem */
 
   var PRATOS = [
     { id: 'cone', cat: 'Gelados', name: 'Gelado em cone', desc: 'Gelado artesanal, feito na loja.', price: null, video: 'cone', featured: true, kids: true },

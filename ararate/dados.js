@@ -20,33 +20,33 @@ window.DADOS = (function () {
 
   /* Vídeos de banco (Pexels, uso comercial livre). Ilustram o tipo de prato; não são os da casa. */
   var VIDEOS = {
-    brasas: v('Espetadas sobre as brasas', '34355143/14554565_1080_1920_60fps', '', 'Evgenij Mikhailov'),
-    espetada: v('Espetada de perto', '32383568/13812603_1080_1920_30fps', '', 'Wolf Art'),
-    fumo: v('Espetadas a fumegar', '41319310/17711032_1080_1920_30fps', 'lamb-skewers-nanjing--41319310', 'Cheng Shi Song'),
+    brasas: v('Espetadas sobre as brasas', '34355143/14554564_720_1280_60fps', '', 'Evgenij Mikhailov'),
+    espetada: v('Espetada de perto', '32383568/13812601_720_1280_30fps', '', 'Wolf Art'),
+    fumo: v('Espetadas a fumegar', '41319310/17711030_720_1280_30fps', 'lamb-skewers-nanjing--41319310', 'Cheng Shi Song'),
     gema: v('Pão com gema de ovo', '6419898/6419898-hd_720_1280_30fps', 'jewish-cuisine-shakshuka-6419898', 'Polina Tankilevitch'),
-    khachapuri: v('Khachapuri', '38236559/16235744_1080_1920_30fps', '', 'Meryemce'),
+    khachapuri: v('Khachapuri', '38236559/16235743_720_1280_30fps', '', 'Meryemce'),
     paoLavash: fotos('Lavash', [
       ft('https://live.staticflickr.com/2725/4444275978_970b8b09ee_b.jpg', 'Ewan-M', 'CC BY-SA 2.0', 'https://www.flickr.com/photos/55935853@N00/4444275978', '30% center'),
       ft('4/43/Fabrication_du_lavash_%C3%A0_Noravank_%286%29.jpg', 'Ji-Elle', 'CC BY-SA 4.0', 'Fabrication_du_lavash_à_Noravank_(6).jpg'),
       ft('https://live.staticflickr.com/2725/4444275978_970b8b09ee_b.jpg', 'Ewan-M', 'CC BY-SA 2.0', 'https://www.flickr.com/photos/55935853@N00/4444275978', '72% center')]),
-    khinkali: v('Khinkali e vinho', '34317033/14537789_1080_1920_60fps', '', 'Evgenij Mikhailov'),
-    abobora: v('Sopa de abóbora', '6856846/6856846-hd_1080_2048_25fps', '', 'cottonbro studio'),
+    khinkali: v('Khinkali e vinho', '34317033/14537787_720_1280_60fps', '', 'Evgenij Mikhailov'),
+    abobora: v('Sopa de abóbora', '6856846/6856846-hd_720_1366_25fps', '', 'cottonbro studio'),
     salada: v('Salada de legumes', '7601416/7601416-hd_720_1280_24fps', '', 'Los Muertos Crew'),
     roma: v('Bagos de romã', '5944930/5944930-hd_1080_1920_25fps', '', 'Any Lane'),
-    grao: v('Puré de grão-de-bico', '35703992/15132250_1080_1920_50fps', 'bell-pepper-breakfast-carrots-chickpeas-35703992', 'Paul Seling'),
-    legumes: v('Legumes na grelha', '37296888/15799022_1080_1920_30fps', '', 'Marcelo Benzuca'),
+    grao: v('Puré de grão-de-bico', '35703992/15132249_720_1280_50fps', 'bell-pepper-breakfast-carrots-chickpeas-35703992', 'Paul Seling'),
+    legumes: v('Legumes na grelha', '37296888/15799020_720_1280_30fps', '', 'Marcelo Benzuca'),
     ensopado: v('Ensopado de carne', '12920456/12920456-hd_720_1280_25fps', '4k-video-gourmet-steak-wooden-spoon-12920456', '宇航 钱'),
     mesa: v('Mesa cheia para partilhar', '36578304/15509331_1080_1920_60fps', 'ramadan-ramadan-food-shared-meal-shared-moment-36578304', 'Orhan Pergel'),
-    mel: v('Bolo de mel', '34164477/14483909_1080_1920_24fps', 'beanokio-cafe-coffee-shop-honey-cake-34164477', 'Airam Dato-on'),
-    pakhlava: v('Baklava', '37331203/15811763_1080_1920_25fps', '', 'Murat Bilgin'),
-    choux: v('Massa choux com chocolate', '30900524/13210612_1080_1920_30fps', '', 'Nadin Sh'),
+    mel: v('Bolo de mel', '34164477/14483907_720_1280_24fps', 'beanokio-cafe-coffee-shop-honey-cake-34164477', 'Airam Dato-on'),
+    pakhlava: v('Baklava', '37331203/15811762_720_1280_25fps', '', 'Murat Bilgin'),
+    choux: v('Massa choux com chocolate', '30900524/13210609_720_1280_30fps', '', 'Nadin Sh'),
     gelado: v('Taça de gelado', '12662121/12662121-hd_720_1366_50fps', '', 'ahmet hamdi'),
-    vinho: v('Vinho tinto a ser servido', '28245283/12338561_1080_1920_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado'),
-    rolinhos: v('Rolinhos de beringela e entradas georgianas', '34174965/14487853_1080_1920_60fps', '', 'Evgenij Mikhailov'),
+    vinho: v('Vinho tinto a ser servido', '28245283/12338560_720_1280_30fps', 'beverage-gourment-restaurant-wine-28245283', 'Amar Preciado'),
+    rolinhos: v('Rolinhos de beringela e entradas georgianas', '34174965/14487852_720_1280_60fps', '', 'Evgenij Mikhailov'),
     cacarola: v('Grão-de-bico em caçarola de barro', '39317573/16730096_1080_1920_30fps', 'food-guanchinche-local-tenerife-39317573', 'Atlantic Ambience'),
-    lavash: v('Carne a ser posta em pão fino', '34641821/14682630_1080_1920_30fps', '', 'Ozan Çelik'),
-    picada: v('Espetadas de carne picada', '35038885/14842481_1080_1920_30fps', '', 'Robin Ramnarain'),
-    travessa: v('Espetadas a grelhar', '37040706/15691897_1080_1920_30fps', '', 'Mohamed Olwy'),
+    lavash: v('Carne a ser posta em pão fino', '34641821/14682629_720_1280_30fps', '', 'Ozan Çelik'),
+    picada: v('Espetadas de carne picada', '35038885/14842479_720_1280_30fps', '', 'Robin Ramnarain'),
+    travessa: v('Espetadas a grelhar', '37040706/15691896_720_1280_30fps', '', 'Mohamed Olwy'),
     cogumelos: v('Cogumelos na grelha', '7847286/7847286-hd_1280_720_25fps', '', 'Maksim Darling'),
     jinguyalov: fotos('Jinguyalov khatz', [
       ft('e/e4/Zhingyalov_hats.jpg', 'Արարատ Թրվանց', 'CC BY-SA 4.0', 'Zhingyalov_hats.jpg', '35% center'),
@@ -60,7 +60,8 @@ window.DADOS = (function () {
       ft('9/9e/Suikerbrood_van_Geghard._-_Armenia.jpg', 'Rita Willaert', 'CC BY 2.0', 'Suikerbrood_van_Geghard._-_Armenia.jpg', '75% center')])
   };
 
-  VIDEOS.cacarola.zoom = 1.55; /* aproxima para deixar de fora uma marca ao fundo */
+  VIDEOS.picada.ate = 5.5;   /* a seguir aparecem asas de frango */
+  VIDEOS.cacarola.zoom = 1.55; VIDEOS.cacarola.origem = '45% 82%'; /* aproxima para deixar de fora uma marca ao fundo */
 
   var P = 'Pão e couvert', S = 'Sopas e saladas', F = 'Entradas frias', Q = 'Entradas quentes', M = 'Pratos principais', K = 'Khorovats', D = 'Sobremesas', W = 'Vinhos';
   var GUARN = ' Sobre lavash, com salada mista ou batata assada no carvão.';
