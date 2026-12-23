@@ -231,7 +231,7 @@ footer details p{margin-top:8px;line-height:1.9}
 
 <footer>
   <div class="r"><a class="logo" href="#topo" aria-label="Amore, voltar ao topo">am<svg class="oh" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100ZM50 77C19 56 22 32 37 32C44 32 48 36 50 42C52 36 56 32 63 32C78 32 81 56 50 77Z"/></svg>re</a><span>Rua Pulido Valente 20, Odivelas</span><a href="menu.html">Menu em vídeo</a><a href="menu.html#dono">Área da casa</a></div>
-  <details><summary>Créditos dos vídeos</summary><p id="cred">Vídeos ilustrativos do Pexels; não mostram os produtos da casa. </p></details>
+  <details><summary>Créditos dos vídeos e das fotografias</summary><p id="cred">Vídeos do Pexels e fotografias do Flickr, recortadas e animadas. São ilustrativos: não mostram os produtos da casa. </p></details>
 </footer>
 <nav class="bar" aria-label="Atalhos"><a href="menu.html">Menu em vídeo</a><a data-mapa>Como chegar</a></nav>
 
@@ -313,7 +313,7 @@ footer details p{margin-top:8px;line-height:1.9}
   if (H[wd][1]) $('#hoje').style.whiteSpace = 'normal';
 
   /* créditos */
-  var cr = $('#cred'); Object.keys(D.VIDEOS).forEach(function (k, i) { var v = D.VIDEOS[k], a = el('a', '', v.nome); a.href = v.fonte; a.target = '_blank'; a.rel = 'noopener'; cr.append(i ? '; ' : '', a, ' de ' + v.autor); });
+  var cr = $('#cred'); D.CREDITOS.forEach(function (v, i) { var a = el('a', '', v.nome); a.href = v.fonte; a.target = '_blank'; a.rel = 'noopener'; cr.append(i ? '; ' : '', a, ' de ' + v.autor); if (v.lic) { var l = el('a', '', v.lic); l.href = v.licUrl; l.target = '_blank'; l.rel = 'noopener license'; cr.append(' (', l, ')'); } });
 })();
 </script>
 </body>

@@ -10,6 +10,14 @@ window.DADOS = (function () {
     return { nome: nome, mp4: V + mp4 + '.mp4', img: I + id + '/' + (img || 'pexels-photo-' + id) + '.jpeg?auto=compress&cs=tinysrgb&fit=crop', autor: autor, fonte: 'https://www.pexels.com/video/' + id + '/' };
   }
 
+  /* Montagem de fotografias (licença livre), para pratos sem vídeo. ft(imagem, autor, licença, página de origem, enquadramento) */
+  var CC = { 'CC BY 2.0': 'by/2.0/', 'CC BY-SA 2.0': 'by-sa/2.0/', 'CC BY-SA 3.0': 'by-sa/3.0/', 'CC BY-SA 4.0': 'by-sa/4.0/' };
+  function ft(src, autor, lic, fonte, pos) {
+    if (src.indexOf('http')) src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/' + src + '/960px-' + src.split('/').pop();
+    return { src: src, autor: autor, lic: lic, licUrl: CC[lic] ? 'https://creativecommons.org/licenses/' + CC[lic] : 'https://creativecommons.org/publicdomain/zero/1.0/', fonte: fonte.indexOf('http') ? 'https://commons.wikimedia.org/wiki/File:' + fonte : fonte, pos: pos };
+  }
+  function fotos(nome, lista) { return { nome: nome, fotos: lista }; }
+
   /* Vídeos de banco (Pexels, uso comercial livre). Ilustram o tipo de produto; não são os da casa. */
   var VIDEOS = {
     cone: v('Gelado em cone', '5059604/5059604-hd_720_1366_30fps', '', 'ROMAN ODINTSOV'),
@@ -25,17 +33,22 @@ window.DADOS = (function () {
     morango: v('Morangos', '7185875/7185875-hd_720_1280_30fps', 'antioxidant-balanced-diet-berry-beverage-7185875', 'Nataliya Vaitkevich'),
     maracuja: v('Maracujá fresco', '5945031/5945031-hd_1080_1920_25fps', '', 'Any Lane'),
     cafe: v('Café a ser tirado', '5095328/5095328-hd_1080_1920_25fps', '', 'cottonbro studio'),
-    cocktail: v('Cocktail com hortelã', '5230365/5230365-hd_720_1280_25fps', 'alchohol-beverage-beverages-cocktail-bar-5230365', 'Denys Gromov')
+    cocktail: v('Cocktail com hortelã', '5230365/5230365-hd_720_1280_25fps', 'alchohol-beverage-beverages-cocktail-bar-5230365', 'Denys Gromov'),
+    stracciatella: v('Gelado de nata com pedaços de chocolate', '5059773/5059773-hd_1366_720_30fps', '', 'ROMAN ODINTSOV'),
+    caixa: fotos('Gelado para levar', [
+      ft('https://live.staticflickr.com/7837/32935828678_be29e8813d_b.jpg', 'David Jackmanson', 'CC BY 2.0', 'https://www.flickr.com/photos/58301516@N00/32935828678'),
+      ft('https://live.staticflickr.com/1913/30179753467_76bc9ef5a9_b.jpg', 'David Jackmanson', 'CC BY 2.0', 'https://www.flickr.com/photos/58301516@N00/30179753467'),
+      ft('https://live.staticflickr.com/7151/6833890877_0efb544801_b.jpg', 'Mark Bonica', 'CC BY 2.0', 'https://www.flickr.com/photos/23119666@N03/6833890877')])
   };
 
   var PRATOS = [
     { id: 'cone', cat: 'Gelados', name: 'Gelado em cone', desc: 'Gelado artesanal, feito na loja.', price: null, video: 'cone', featured: true, kids: true },
     { id: 'copo', cat: 'Gelados', name: 'Gelado em copo', desc: 'Escolhe os sabores do dia.', price: null, video: 'bolacha', kids: true },
     { id: 'taca', cat: 'Gelados', name: 'Taça de gelado', desc: 'Para comer sentado, na sala ou na esplanada.', price: null, video: 'taca', share: true },
-    { id: 'caixa', cat: 'Gelados', name: 'Caixa para levar', desc: 'Gelado em take away, para casa.', price: null, share: true },
+    { id: 'caixa', cat: 'Gelados', name: 'Caixa para levar', desc: 'Gelado em take away, para casa.', price: null, video: 'caixa', share: true },
 
     { id: 'coffee-break', cat: 'Sabores', name: 'Coffee Break', desc: 'Gelado cremoso.', price: null, video: 'affogato', tipo: 'creme' },
-    { id: 'stracciatella', cat: 'Sabores', name: 'Stracciatella', desc: 'Gelado cremoso.', price: null, tipo: 'creme' },
+    { id: 'stracciatella', cat: 'Sabores', name: 'Stracciatella', desc: 'Gelado cremoso.', price: null, video: 'stracciatella', tipo: 'creme' },
     { id: 'baunilha', cat: 'Sabores', name: 'Baunilha', desc: 'Gelado cremoso.', price: null, video: 'baunilha', tipo: 'creme', kids: true },
     { id: 'nutella', cat: 'Sabores', name: 'Nutella', desc: 'Gelado cremoso.', price: null, video: 'avelas', tipo: 'creme', kids: true },
     { id: 'morango', cat: 'Sabores', name: 'Morango', desc: 'Sorvete vegan.', price: null, video: 'morango', tipo: 'fruta', vegan: true },
@@ -59,6 +72,10 @@ window.DADOS = (function () {
     INSTAGRAM: 'https://www.instagram.com/geladosamore.pt/',
     MAPA: 'https://www.google.com/maps/search/?api=1&query=Amore%2C%20Rua%20Pulido%20Valente%2020%2C%202675-688%20Odivelas',
     preco: function (x) { return x ? new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(x) : ''; },
-    img: function (key, w, h) { return VIDEOS[key] ? VIDEOS[key].img + '&w=' + w + '&h=' + h : ''; }
+    CREDITOS: Object.keys(VIDEOS).reduce(function (r, k) {
+      var x = VIDEOS[k]; if (!x.fotos) return r.concat(x);
+      return r.concat(x.fotos.filter(function (f, i) { return f.autor && x.fotos.findIndex(function (g) { return g.fonte === f.fonte; }) === i; }).map(function (f) { return { nome: x.nome, autor: f.autor, lic: f.lic, licUrl: f.licUrl, fonte: f.fonte }; }));
+    }, []),
+    img: function (key, w, h) { return VIDEOS[key] && VIDEOS[key].fotos ? VIDEOS[key].fotos[0].src : VIDEOS[key] ? VIDEOS[key].img + '&w=' + w + '&h=' + h : ''; }
   };
 })();
