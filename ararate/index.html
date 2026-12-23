@@ -277,7 +277,7 @@ footer details p{margin-top:8px;line-height:1.9}
 
   /* tira de vídeos: toca ao passar o rato ou, no toque, o que está mais ao centro */
   var strip = $('#strip'), HOVER = matchMedia('(hover:hover)').matches;
-  ['khachapuri-barco', 'kh-vitelao', 'khinkali', 'lavash', 'aveluk', 'kh-frango', 'khashlama', 'pakhlava', 'bolo-mel', 'vinhos'].forEach(function (id) {
+  ['khachapuri-barco', 'kh-vitelao', 'khinkali', 'rolinhos', 'aveluk', 'kh-frango', 'khashlama', 'pakhlava', 'bolo-mel', 'vinhos'].forEach(function (id) {
     var p = prato(id), a = el('a', 'tile'), s = el('span', 'cp'), ph = el('span', 'ph'), v = video(p.video);
     a.href = 'menu.html?p=' + id; ph.dataset.bg = D.img(p.video, 480, 704); s.append(el('b', '', p.name), el('em', 'num', EUR.format(p.price))); ph.append(v); a.append(ph, s); strip.append(a);
     if (HOVER && !STILL) { ['mouseenter', 'focus'].forEach(function (e) { a.addEventListener(e, function () { play(v); }); }); ['mouseleave', 'blur'].forEach(function (e) { a.addEventListener(e, function () { v.pause(); }); }); }
